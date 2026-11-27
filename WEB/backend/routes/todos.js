@@ -1,0 +1,7 @@
+const express=require('express'); const db=require('../database/db'); const {authenticate}=require('../middleware/auth');
+const router=express.Router(); router.use(authenticate);
+router.get('/',(req,res)=>{const rows=db.prepare('SELECT id,title,due_date,completed,created_at FROM todos WHERE user_id=? ORDER BY completed,due_date IS NULL,due_date,id DESC').all(req.user.id);res.json({todos:rows});});
+router.post('/',(req,res)=>{const title=String(req.body?.title||'').trim(), due=req.body?.dueDate||null;if(!title||title.length>200)return res.status(400).json({message:'Tên công việc không hợp lệ.'});if(due&&!/^\d{4}-\d{2}-\d{2}$/.test(due))return res.status(400).json({message:'Ngày hết hạn không hợp lệ.'});const r=db.prepare('INSERT INTO todos(user_id,title,due_date) VALUES(?,?,?)').run(req.user.id,title,due);res.status(201).json({id:r.lastInsertRowid,message:'Đã thêm công việc.'});});
+router.patch('/:id',(req,res)=>{const id=Number(req.params.id),completed=req.body?.completed?1:0;const r=db.prepare('UPDATE todos SET completed=? WHERE id=? AND user_id=?').run(completed,id,req.user.id);if(!r.changes)return res.status(404).json({message:'Không tìm thấy công việc.'});res.json({message:'Đã cập nhật công việc.'});});
+router.delete('/:id',(req,res)=>{const r=db.prepare('DELETE FROM todos WHERE id=? AND user_id=?').run(Number(req.params.id),req.user.id);if(!r.changes)return res.status(404).json({message:'Không tìm thấy công việc.'});res.json({message:'Đã xóa công việc.'});});
+module.exports=router;

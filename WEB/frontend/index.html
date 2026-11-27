@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đoàn Viên Số — Giao diện quản lý Đoàn</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+  <div id="authView" class="auth-shell">
+    <div class="auth-visual">
+      <div class="brand brand-light"><img class="brand-logo" src="public/images/logo-doan.png" alt="Logo Đoàn"><span>Đoàn Viên Số</span></div>
+      <div class="auth-copy">
+        <span class="eyebrow">NỀN TẢNG QUẢN LÝ ĐOÀN VIÊN</span>
+        <h1>Kết nối hoạt động.<br><em>Lan tỏa tinh thần.</em></h1>
+        <p>"Bản lĩnh tự cường - Tiên phong sáng tạo - Khát vọng cống hiến - Làm chủ tương lai"</p>
+        <div class="visual-stats">
+          <div><b>01</b><span>Hồ sơ tập trung</span></div>
+          <div><b>02</b><span>Hoạt động minh bạch</span></div>
+          <div><b>03</b><span>Kết nối nhanh chóng</span></div>
+        </div>
+      </div>
+      <div class="orb orb-one"></div>
+      <div class="orb orb-two"></div>
+    </div>
+    <div class="auth-panel">
+      <div class="auth-tabs"><button class="tab active" data-auth="login">Đăng nhập</button><button class="tab"
+          data-auth="register">Đăng ký</button></div>
+      <form id="loginForm" class="auth-form">
+        <span class="eyebrow blue">CHÀO MỪNG TRỞ LẠI</span>
+        <h2>Đăng nhập</h2>
+        <p class="muted">Sử dụng số điện thoại và mật khẩu để tiếp tục.</p>
+        <label>Số điện thoại<input id="loginPhone" required type="tel" autocomplete="tel" placeholder="Ví dụ: 09xxxxxxxx"></label>
+        <label>Mật khẩu<input id="loginPassword" required type="password" autocomplete="current-password" placeholder="Nhập mật khẩu"></label>
+        <div class="form-row between"><label class="check"><input type="checkbox"> Ghi nhớ đăng nhập</label><a href="#"
+            class="text-link" data-toast="Tính năng đang được thiết kế">Quên mật khẩu?</a></div>
+        <button class="btn primary full" type="submit">Đăng nhập <span><i
+              class="fa-solid fa-arrow-right"></i></span></button>
+        <div class="demo-hint">Tài khoản chỉ đăng nhập được sau khi được cấp có thẩm quyền phê duyệt.</div>
+      </form>
+      <form id="registerForm" class="auth-form hidden">
+        <span class="eyebrow blue">TẠO TÀI KHOẢN</span>
+        <h2>Đăng ký tham gia</h2>
+        <p class="muted">Hồ sơ sẽ được gửi đến đúng cấp quản lý để phê duyệt.</p>
+        <div class="two-col">
+          <label>Họ và tên<input id="regName" required maxlength="120" autocomplete="name" placeholder="Nguyễn Văn A"></label>
+          <label>Ngày sinh<input id="regDob" required type="date"></label>
+        </div>
+        <div class="two-col">
+          <label>Giới tính<select id="regGender" required><option value="">Chọn giới tính</option><option value="Nam">Nam</option><option value="Nữ">Nữ</option></select></label>
+          <label>Email<input id="regEmail" type="email" required maxlength="254" autocomplete="email" placeholder="example@email.com"></label>
+        </div>
+        <div class="two-col">
+          <label>Số điện thoại<input id="regPhone" required type="tel" autocomplete="tel" pattern="[0-9+ .-]{9,16}" placeholder="09xxxxxxxx"></label>
+          <label>Số CCCD<input id="regCccd" required inputmode="numeric" pattern="[0-9]{9,12}" maxlength="12" placeholder="Nhập số căn cước"></label>
+        </div>
+        <label>Chi đoàn đăng ký<select id="regTeam" required>
+          <option value="">Chọn chi đoàn</option><option value="Chi đoàn 1">Chi đoàn 1</option><option value="Chi đoàn 2">Chi đoàn 2</option><option value="Chi đoàn 3">Chi đoàn 3</option>
+        </select></label>
+        <div class="two-col">
+          <label>Đăng ký với vai trò<select id="regRole" required><option value="member">Đoàn viên</option><option value="officer">Cán bộ chi đoàn</option></select></label>
+          <label>Trạng thái sinh hoạt<select id="regStatus" required><option value="Đang ở địa phương">Đang ở địa phương</option><option value="Đi làm xa">Đi làm xa</option><option value="Chuyển sinh hoạt">Chuyển sinh hoạt</option></select></label>
+        </div>
+        <label>Mật khẩu<input id="regPassword" required type="password" minlength="8" autocomplete="new-password" placeholder="Tối thiểu 8 ký tự"></label>
+        <button class="btn primary full" type="submit">Gửi yêu cầu đăng ký <span><i class="fa-solid fa-arrow-right"></i></span></button>
+        <p class="tiny muted">Đoàn viên do cán bộ chi đoàn duyệt; cán bộ chi đoàn do Bí thư duyệt. Mã số Đoàn chỉ được cấp sau khi hồ sơ được duyệt.</p>
+      </form>
+    </div>
+  </div>
+
+  <div id="appView" class="app-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><img class="brand-logo" src="public/images/logo-doan.png" alt="Logo Đoàn"><span class="brand-name">Đoàn Viên Số</span><button class="sidebar-toggle" id="sidebarToggle" title="Thu gọn thanh điều hướng" aria-label="Thu gọn thanh điều hướng"><i class="fa-solid fa-angles-left"></i></button></div>
+      <div class="side-label">MENU CHÍNH</div>
+      <nav id="sideNav"></nav>
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <div class="help-icon"><i class="fa-regular fa-circle-question"></i></div><b>Cần hỗ trợ?</b>
+          <p>Trợ lý AI luôn sẵn sàng giải đáp.</p><button class="btn soft small" data-page="assistant">Trò chuyện
+            ngay</button>
+        </div>
+        <div class="user-mini">
+          <div class="avatar">NA</div>
+          <div><b id="sideName">Nguyễn An</b><small id="sideRole">Đoàn viên</small></div><button class="dots"
+            id="logoutBtn" title="Đăng xuất"><i class="fa-solid fa-right-from-bracket"></i></button>
+        </div>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><button class="mobile-menu" id="mobileMenu"><i class="fa-solid fa-bars"></i></button>
+        <div class="crumb">Không gian làm việc <span>/</span> <b id="pageCrumb">Tổng quan</b></div>
+        <div class="top-actions">
+          <div class="account-role" id="accountRole"></div>
+          <button class="icon-btn" id="notifyBtn" title="Thông báo"><i class="fa-regular fa-bell"></i><span
+              class="dot"></span></button>
+          <div class="account-menu-wrap"><button class="avatar top-avatar" id="topAvatar" title="Tài khoản" aria-label="Tài khoản">NA</button><div class="account-popover hidden" id="accountPopover"><button id="topLogoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Đăng xuất</button></div></div>
+        </div>
+      </header>
+      <section class="content" id="pageContent"></section>
+    </main>
+    <button class="ai-fab" data-page="assistant"><i class="fa-solid fa-wand-magic-sparkles"></i> <span>Trợ lý
+        AI</span></button>
+  </div>
+  <div id="toast" class="toast"></div>
+  <div id="modal" class="modal hidden">
+    <div class="modal-card"><button class="modal-close" id="modalClose"><i class="fa-solid fa-xmark"></i></button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
