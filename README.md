@@ -241,7 +241,7 @@ Nếu thành công, API trả về `token` và thông tin công khai của ngư�
 ## 6. Xem thông tin người dùng sau khi đăng ký (Terminal Backend)
 
 Kiểm tra và xóa dữ liệu thủ công:
-    ```bash
+```bash
     cd backend
     node database-manager.js
     ```
