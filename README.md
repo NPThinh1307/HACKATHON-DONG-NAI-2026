@@ -1,9 +1,143 @@
 # Đoàn Viên Số - Web quản lý dữ liệu đoàn viên
 
-Sản phẩm đến từ Nhóm 21 - Thành viên: Nguyễn Phú Thịnh, Phạm Trung Kiên, Đoàn Nguyễn Gia Bảo, Hà Việt Hoàng.
+Sản phẩm đến từ Nhóm 21.
+Thành viên: 
+- Nguyễn Phú Thịnh (contact: `thinh0713@gmail.com`) 
+- Phạm Trung Kiên (contact: `trungkien9215nbk@gmail.com`)
+- Đoàn Nguyễn Gia Bảo (contact: ) 
+- Hà Việt Hoàng (contact: `hoanghero3010@gmail.com`)
 Đề bài: `Problems.pdf` - Đề 1.
 
-## 1. Công nghệ
+## 1. Workflow
+
+### Workflow chung
+```bash
+                       WEBSITE QUẢN LÝ ĐOÀN VIÊN SỐ
+                                      |
+                              ĐĂNG NHẬP HỆ THỐNG
+                                      |
+                               XÁC THỰC TÀI KHOẢN
+                                      |
+                               PHÂN QUYỀN NGƯỜI DÙNG
+                                      |
+                 +--------------------+--------------------+
+                 |                    |                    |
+              ĐOÀN VIÊN             CÁN BỘ                BÍ THƯ
+                 |                    |                    |
+          +------+------+      +------+------+      +------+------+
+          |      |      |      |      |      |      |      |      |
+         Hồ sơ Sự kiện Lịch   Đoàn viên Sự kiện Điểm Chi đoàn Cán bộ Báo cáo
+          |      |      |      |      |      |      |      |      |
+          +------+------+      +------+------+      +------+------+
+                 |                    |                    |
+                 +--------------------+--------------------+
+                                      |
+                              CÁC DỊCH VỤ CHUNG
+                                      |
+                    +-----------------+-----------------+
+                    |                 |                 |
+                 Database          Hộp thư           Chatbox AI
+                    |                                   |
+                 SQL DB                                RAG
+                    |                                   |
+                    |                              Vector DB
+                    |                                   |
+                    +-----------------+-----------------+
+                                      |
+                              LƯU TRỮ DỮ LIỆU
+```
+
+### Workflow Đoàn viên
+```bash
+                 ĐĂNG NHẬP
+                     |
+              Giao diện Đoàn viên
+                     |
+       +-------------+-------------+
+       |             |             |
+    Cá nhân       Hoạt động     Tiện ích
+       |             |             |
+    Xem hồ sơ    Xem sự kiện    Todo List
+    Chỉnh sửa    Đăng ký        Lịch cá nhân
+    thông tin    tham gia       Chatbox AI
+       |             |             |
+       |          Quét QR          |
+       |             |             |
+       |         Điểm danh         |
+       |             |             |
+       |        Cập nhật điểm      |
+       |        rèn luyện          |
+       |                           |
+       +-------------+-------------+
+                     |
+                 Hộp thư
+                     |
+              Gửi / Nhận thư
+                     |
+                 Đăng xuất
+```
+
+### Workflow Cán bộ
+```bash
+                 ĐĂNG NHẬP
+                     |
+               Giao diện Cán bộ
+                     |
+       +-------------+-------------+
+       |             |             |
+   Quản lý        Quản lý       Quản lý
+   Đoàn viên      Sự kiện       Điểm rèn luyện
+       |             |             |
+   Xem danh sách  Tạo sự kiện   Theo dõi điểm
+   Xem hồ sơ      Chỉnh sửa     Cập nhật điểm
+   Chuyển chi đoàn Xóa sự kiện  (0 - 100)
+       |             |             |
+       |          Tạo QR            |
+       |             |             |
+       |          Điểm danh         |
+       |             |             |
+       +-------------+-------------+
+                     |
+                 Báo cáo
+                     |
+               Xuất dữ liệu
+                     |
+                 Hộp thư
+                     |
+                Chatbox AI
+                     |
+                 Đăng xuất
+```
+
+### Workflow Bí thư
+```bash
+                  ĐĂNG NHẬP
+                      |
+                Giao diện Bí thư
+                      |
+        +-------------+-------------+
+        |             |             |
+    Quản lý       Quản lý        Quản lý
+    chi đoàn      cán bộ         đoàn viên
+        |             |             |
+    Tạo chi đoàn  Xem đăng ký    Xem danh sách
+    Sửa thông tin Duyệt cán bộ   Theo dõi
+    Xóa chi đoàn  Từ chối        thông tin
+        |             |
+        +-------------+
+                      |
+                 Quản lý chung
+                      |
+              Thống kê và báo cáo
+                      |
+                  Hộp thư
+                      |
+                 Chatbox AI
+                      |
+                  Đăng xuất
+```
+
+## 2. Công nghệ
 
 Front-end: HTML, CSS, JavaScript
 Back-end: Node.js, JavaScript
@@ -13,7 +147,7 @@ AI Agent Model: Gwen3 8B
 Embedding Model: Bge-m3
 Quản lý thư viện: npm
 
-## 2. Cài đặt và chạy 
+## 3. Cài đặt và chạy 
 
 Yêu cầu Node.js 18 trở lên.
 
@@ -58,7 +192,7 @@ Yêu cầu Node.js 18 trở lên.
 
 Không mở trực tiếp `index.html` bằng Live Server ở phiên bản này, vì Frontend cần gọi API Backend. Hãy truy cập qua địa chỉ `http://localhost:3000`.
 
-## 3. Tài khoản kiểm thử được tạo lần đầu
+## 4. Tài khoản kiểm thử được tạo lần đầu
 
 Database tự tạo ba chi đoàn và ba tài khoản đã duyệt khi chạy lần đầu:
 
@@ -70,7 +204,7 @@ Database tự tạo ba chi đoàn và ba tài khoản đã duyệt khi chạy l�
 
 Đây là tài khoản sample để demo. Đổi mật khẩu và thay thông tin mẫu trước khi dùng thật.
 
-## 4. Chức năng đăng nhập và database
+## 5. Chức năng đăng nhập và database
 
 ### Kiểm tra Database
 
@@ -104,7 +238,7 @@ Nếu thành công, API trả về `token` và thông tin công khai của ngư�
 - Kiểm tra file `data/doan-vien.sqlite` nằm ở thư mục gốc dự án (cùng cấp với `backend` và `frontend`).
 - Khởi động lại Backend để `db.js` khởi tạo file và schema tự động. Không xóa file database nếu đang có dữ liệu thật.
 
-## 5. Xem thông tin người dùng sau khi đăng ký (Terminal Backend)
+## 6. Xem thông tin người dùng sau khi đăng ký (Terminal Backend)
 
 Kiểm tra và xóa dữ liệu thủ công:
     ```bash
@@ -112,7 +246,7 @@ Kiểm tra và xóa dữ liệu thủ công:
     node database-manager.js
     ```
 
-## 6. Trợ lý AI
+## 7. Trợ lý AI
 
 ### Documents
 
@@ -129,3 +263,37 @@ Sử dụng Bge-m3. Host Local thông qua Ollama.
 ### AI agent Model
 
 Sử dụng Gwen3 8 tỷ tham số. Host Local thông qua Ollama.
+
+### Workflow
+
+```bash
+             Người dùng
+                  |
+             Nhập câu hỏi
+                  |
+             Frontend Chatbox
+                  |
+               Backend
+                  |
+         Xác định vai trò người dùng
+                  |
+             Gửi câu hỏi
+                  |
+             RAG Pipeline
+                  |
+          Embedding câu hỏi
+                  |
+          Tìm kiếm Vector DB
+                  |
+          Lấy các đoạn tài liệu
+                  |
+          Xây dựng Context
+                  |
+             Gửi đến LLM
+                  |
+          Sinh câu trả lời
+                  |
+          Trả kết quả về Backend
+                  |
+          Hiển thị trên Chatbox
+```
