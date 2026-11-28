@@ -139,12 +139,12 @@ Thành viên:
 
 ## 2. Công nghệ
 
-Front-end: HTML, CSS, JavaScript
-Back-end: Node.js, JavaScript
-Database: SQLite
-Giao tiếp Front-end và Back-end: REST API
-AI Agent Model: Gwen3 8B
-Embedding Model: Bge-m3
+Front-end: HTML, CSS, JavaScript<br>
+Back-end: Node.js, JavaScript<br>
+Database: SQLite<br>
+Giao tiếp Front-end và Back-end: REST API<br>
+AI Agent Model: Gwen3 8B<br>
+Embedding Model: Bge-m3<br>
 Quản lý thư viện: npm
 
 ## 3. Cài đặt và chạy 
