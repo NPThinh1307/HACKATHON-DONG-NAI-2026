@@ -1,12 +1,11 @@
 # Đoàn Viên Số - Web quản lý dữ liệu đoàn viên
 
-Sản phẩm đến từ Nhóm 21.
-Thành viên: 
+Đề bài: `Problems.pdf` - Đề 1.<br>
+Sản phẩm đến từ Nhóm 21. Thành viên: 
 - Nguyễn Phú Thịnh (contact: `thinh0713@gmail.com`) 
 - Phạm Trung Kiên (contact: `trungkien9215nbk@gmail.com`)
 - Đoàn Nguyễn Gia Bảo (contact: ) 
 - Hà Việt Hoàng (contact: `hoanghero3010@gmail.com`)
-<br>Đề bài: `Problems.pdf` - Đề 1.
 
 ## 1. Workflow
 
