@@ -242,9 +242,9 @@ Nếu thành công, API trả về `token` và thông tin công khai của ngư�
 
 Kiểm tra và xóa dữ liệu thủ công:
 ```bash
-    cd backend
-    node database-manager.js
-    ```
+cd backend
+node database-manager.js
+```
 
 ## 7. Trợ lý AI
 
