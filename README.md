@@ -217,7 +217,7 @@ Database tự tạo ba chi đoàn và ba tài khoản đã duyệt khi chạy l�
 1. Chạy Backend từ thư mục `backend` bằng `npm run dev` và mở `http://localhost:3000`.
 2. Chọn tab **Đăng nhập**, nhập số điện thoại và mật khẩu.
 3. Nhấn **Đăng nhập**. Frontend gửi `POST /api/auth/login`; khi thành công, token được lưu trong `localStorage` và giao diện chuyển vào ứng dụng. Nếu sai thông tin hoặc tài khoản chưa được duyệt, giao diện hiển thị thông báo tương ứng.
-4. Có thể thử tài khoản mẫu được tạo tự động lần đầu: Bí thư `0900000001` / `12345678`, hoặc Cán bộ Chi đoàn 1 `0900000002` / `12345678`.
+4. Có thể thử tài khoản mẫu được tạo tự động lần đầu.
 
 ### Gọi API đăng nhập trực tiếp (tùy chọn)
 
